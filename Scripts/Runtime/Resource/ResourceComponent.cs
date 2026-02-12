@@ -13,6 +13,7 @@ using GameFramework.Resource;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using System.IO;
 
 namespace UnityGameFramework.Runtime
 {
@@ -1354,6 +1355,19 @@ namespace UnityGameFramework.Runtime
 
             return m_ResourceManager.LoadBinarySegmentFromFileSystem(binaryAssetName, offset, buffer, startIndex, length);
         }
+
+        public void LoadBytes(string abName, LoadBytesCallbacks callback, object userdata)
+        {
+            if (ResourceMode == ResourceMode.Updatable)
+            {
+                m_ResourceHelper.LoadBytes(Utility.Path.GetRemotePath(Path.Combine(ReadWritePath, abName + ".dat")), callback, userdata);
+            }
+            else if (ResourceMode == ResourceMode.Package)
+            {
+                m_ResourceHelper.LoadBytes(Utility.Path.GetRemotePath(Path.Combine(ReadOnlyPath, abName + ".dat")), callback, userdata);
+            }
+        }
+
 
         /// <summary>
         /// 检查资源组是否存在。
